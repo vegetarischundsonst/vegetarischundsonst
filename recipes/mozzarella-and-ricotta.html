@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Milk to Two Cheeses | Vom Milch zu Zwei Käsen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --milk: #FFFEF9;
+    --curd: #F5E6C8;
+    --whey: #E8DFC4;
+    --warm: #C4956A;
+    --copper: #A0674B;
+    --deep: #5C3322;
+    --ink: #2E1A0E;
+    --sage: #7A8B6F;
+    --sage-light: #D5DECE;
+    --divider: #D9CCBA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    background: linear-gradient(180deg, var(--milk) 0%, var(--cream) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(196,149,106,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .lang-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .lang-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.5rem;
+    border: 1.5px solid var(--copper);
+    background: transparent;
+    color: var(--copper);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .lang-btn:first-child { border-radius: 2rem 0 0 2rem; }
+  .lang-btn:last-child { border-radius: 0 2rem 2rem 0; }
+
+  .lang-btn.active {
+    background: var(--copper);
+    color: var(--milk);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: var(--warm);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero .intro {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--copper);
+    line-height: 1.8;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* --- Phase sections --- */
+  .phase {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .phase:last-of-type { border-bottom: none; }
+
+  .phase-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .phase h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .phase .phase-desc {
+    font-style: italic;
+    color: var(--warm);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* --- Ingredients --- */
+  .ingredients-box {
+    background: var(--milk);
+    border: 1px solid var(--divider);
+    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .ingredients-box h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  .ingredient-list {
+    list-style: none;
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  @media (max-width: 500px) {
+    .ingredient-list { columns: 1; }
+  }
+
+  .ingredient-list li {
+    padding: 0.3rem 0;
+    font-size: 1rem;
+    break-inside: avoid;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .ingredient-list li .amt {
+    font-weight: 600;
+    color: var(--copper);
+    white-space: nowrap;
+  }
+
+  /* --- Steps --- */
+  .steps { counter-reset: step; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+  }
+
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--warm);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .step p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .step .step-title {
+    font-weight: 600;
+    color: var(--deep);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  /* --- Tip callout --- */
+  .tip {
+    background: var(--sage-light);
+    border-left: 3px solid var(--sage);
+    border-radius: 0 0.4rem 0.4rem 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .tip strong {
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  /* --- Arrow bridge between phases --- */
+  .bridge {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--warm);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .bridge svg {
+    display: block;
+    margin: 0.8rem auto 0;
+  }
+
+  /* --- Footer --- */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.85rem;
+    color: var(--warm);
+  }
+
+  /* --- Servings control --- */
+  .servings-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .servings-control label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+
+  .servings-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--copper);
+    background: transparent;
+    color: var(--copper);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .servings-btn:hover {
+    background: var(--copper);
+    color: var(--milk);
+  }
+
+  .servings-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--deep);
+    min-width: 2rem;
+    text-align: center;
+  }
+
+  /* --- Print --- */
+  @media print {
+    .lang-toggle, .servings-control { display: none; }
+    .hero { padding: 2rem; }
+    .phase { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('de')">Deutsch</button>
+  </div>
+  <h1>
+    <span class="lang en">From Milk to Two Cheeses</span>
+    <span class="lang de" hidden>Von Milch zu zwei Käsesorten</span>
+  </h1>
+  <p class="subtitle">
+    <span class="lang en">Mozzarella &amp; True Ricotta — One Batch of Milk, Two Beautiful Cheeses</span>
+    <span class="lang de" hidden>Mozzarella &amp; echte Ricotta — Ein Liter Milch, zwei wunderbare Käse</span>
+  </p>
+  <p class="intro">
+    <span class="lang en">Real ricotta means "recooked" — it's made from the whey left over after making mozzarella. This recipe gives you both cheeses from a single pot of milk.</span>
+    <span class="lang de" hidden>Echte Ricotta bedeutet „nochmals gekocht" — sie wird aus der Molke hergestellt, die beim Mozzarella-Machen übrig bleibt. Dieses Rezept ergibt beide Käsesorten aus einem einzigen Topf Milch.</span>
+  </p>
+  <div class="servings-control">
+    <label>
+      <span class="lang en">Servings</span>
+      <span class="lang de" hidden>Portionen</span>
+    </label>
+    <button class="servings-btn" onclick="adjustServings(-1)">−</button>
+    <span class="servings-num" id="servingsNum">4</span>
+    <button class="servings-btn" onclick="adjustServings(1)">+</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ====== PHASE 1: MOZZARELLA ====== -->
+  <section class="phase">
+    <p class="phase-label">
+      <span class="lang en">Phase 1</span>
+      <span class="lang de" hidden>Phase 1</span>
+    </p>
+    <h2>
+      <span class="lang en">Fresh Mozzarella</span>
+      <span class="lang de" hidden>Frischer Mozzarella</span>
+    </h2>
+    <p class="phase-desc">
+      <span class="lang en">Yields approximately 350 g mozzarella + plenty of whey for ricotta</span>
+      <span class="lang de" hidden>Ergibt ca. 350 g Mozzarella + reichlich Molke für Ricotta</span>
+    </p>
+
+    <div class="ingredients-box">
+      <h3>
+        <span class="lang en">Ingredients</span>
+        <span class="lang de" hidden>Zutaten</span>
+      </h3>
+      <ul class="ingredient-list" id="mozz-ingredients">
+        <li><span class="amt" data-base="3.8" data-unit=" L">3.8 L</span>
+          <span class="lang en">whole milk (not ultra-pasteurized)</span>
+          <span class="lang de" hidden>Vollmilch (nicht ultrahocherhitzt)</span>
+        </li>
+        <li><span class="amt" data-base="1.5" data-unit=" tsp">1.5 tsp</span>
+          <span class="lang en">citric acid, dissolved in 250 ml cool water</span>
+          <span class="lang de" hidden>Zitronensäure, aufgelöst in 250 ml kaltem Wasser</span>
+        </li>
+        <li><span class="amt" data-base="0.25" data-unit=" tsp">0.25 tsp</span>
+          <span class="lang en">liquid rennet, diluted in 60 ml cool water</span>
+          <span class="lang de" hidden>flüssiges Lab, verdünnt in 60 ml kaltem Wasser</span>
+        </li>
+        <li><span class="amt" data-base="1" data-unit=" tsp">1 tsp</span>
+          <span class="lang en">fine salt</span>
+          <span class="lang de" hidden>feines Salz</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Acidify the milk</span>
+            <span class="lang de" hidden>Milch ansäuern</span>
+          </span>
+          <span class="lang en">Pour the milk into a large stainless-steel pot. Add the citric acid solution and stir gently. Heat over medium to 32 °C (90 °F), stirring slowly. The milk will begin to curdle slightly.</span>
+          <span class="lang de" hidden>Milch in einen großen Edelstahltopf gießen. Zitronensäurelösung dazugeben und langsam umrühren. Bei mittlerer Hitze auf 32 °C erwärmen und dabei langsam rühren. Die Milch beginnt leicht zu gerinnen.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Add rennet</span>
+            <span class="lang de" hidden>Lab zugeben</span>
+          </span>
+          <span class="lang en">Remove from heat. Add the diluted rennet and stir gently with an up-and-down motion for 30 seconds. Cover and let sit undisturbed for 5 minutes. The curd should look like soft tofu and pull cleanly from the side of the pot.</span>
+          <span class="lang de" hidden>Vom Herd nehmen. Verdünntes Lab zugeben und 30 Sekunden mit sanften Auf-Ab-Bewegungen einrühren. Abdecken und 5 Minuten ungestört ruhen lassen. Der Bruch sollte wie weicher Tofu aussehen und sich sauber vom Topfrand lösen.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Cut and heat the curds</span>
+            <span class="lang de" hidden>Bruch schneiden und erwärmen</span>
+          </span>
+          <span class="lang en">Cut the curd into 2 cm cubes with a long knife. Return to medium-low heat and slowly bring to 41 °C (105 °F), gently stirring. The curds will shrink and firm up.</span>
+          <span class="lang de" hidden>Den Bruch mit einem langen Messer in 2 cm große Würfel schneiden. Bei niedriger bis mittlerer Hitze langsam auf 41 °C erwärmen und dabei vorsichtig rühren. Der Bruch zieht sich zusammen und wird fester.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Separate curds from whey</span>
+            <span class="lang de" hidden>Bruch von Molke trennen</span>
+          </span>
+          <span class="lang en">Using a slotted spoon, transfer the curds to a bowl. <strong>Save all the whey in the pot — you need it for ricotta.</strong> Press the curds gently to expel more whey, pouring it back into the pot.</span>
+          <span class="lang de" hidden>Den Bruch mit einem Schaumlöffel in eine Schüssel heben. <strong>Die gesamte Molke im Topf aufheben — sie wird für die Ricotta gebraucht.</strong> Den Bruch leicht pressen, um weitere Molke abzugeben, und diese zurück in den Topf gießen.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Stretch into mozzarella</span>
+            <span class="lang de" hidden>Zu Mozzarella dehnen</span>
+          </span>
+          <span class="lang en">Heat water (or some of the whey) to 77 °C (170 °F). Add salt. Submerge the curds for about 1 minute until they soften, then stretch and fold repeatedly until the cheese is smooth, shiny, and elastic. Form into balls and drop into cool water to set the shape.</span>
+          <span class="lang de" hidden>Wasser (oder etwas Molke) auf 77 °C erhitzen. Salz zugeben. Den Bruch ca. 1 Minute eintauchen, bis er weich wird, dann wiederholt dehnen und falten, bis der Käse glatt, glänzend und elastisch ist. Zu Kugeln formen und in kaltes Wasser legen, um die Form zu festigen.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="lang en"><strong>Tip:</strong> Use the freshest, highest-fat whole milk you can find — ultra-pasteurized won't form proper curds. If your curds won't stretch, the temperature may be too low; reheat the water.</span>
+      <span class="lang de" hidden><strong>Tipp:</strong> Möglichst frische Vollmilch mit hohem Fettgehalt verwenden — ultrahocherhitzte Milch bildet keinen guten Bruch. Wenn sich der Bruch nicht dehnen lässt, ist das Wasser möglicherweise zu kalt — nochmals erhitzen.</span>
+    </div>
+  </section>
+
+  <!-- ====== BRIDGE ====== -->
+  <div class="bridge">
+    <span class="lang en">Now take the whey and recook it…</span>
+    <span class="lang de" hidden>Jetzt die Molke nehmen und nochmals kochen…</span>
+    <svg width="24" height="40" viewBox="0 0 24 40" fill="none">
+      <path d="M12 0 L12 34 M4 26 L12 38 L20 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- ====== PHASE 2: RICOTTA ====== -->
+  <section class="phase">
+    <p class="phase-label">
+      <span class="lang en">Phase 2</span>
+      <span class="lang de" hidden>Phase 2</span>
+    </p>
+    <h2>
+      <span class="lang en">True Ricotta</span>
+      <span class="lang de" hidden>Echte Ricotta</span>
+    </h2>
+    <p class="phase-desc">
+      <span class="lang en">Made from the whey — the way it's been done for centuries</span>
+      <span class="lang de" hidden>Aus der Molke hergestellt — so wie seit Jahrhunderten</span>
+    </p>
+
+    <div class="ingredients-box">
+      <h3>
+        <span class="lang en">Ingredients</span>
+        <span class="lang de" hidden>Zutaten</span>
+      </h3>
+      <ul class="ingredient-list" id="ricotta-ingredients">
+        <li><span class="amt">—</span>
+          <span class="lang en">All the whey from the mozzarella</span>
+          <span class="lang de" hidden>Die gesamte Molke vom Mozzarella</span>
+        </li>
+        <li><span class="amt" data-base="250" data-unit=" ml">250 ml</span>
+          <span class="lang en">whole milk (boosts yield)</span>
+          <span class="lang de" hidden>Vollmilch (erhöht die Ausbeute)</span>
+        </li>
+        <li><span class="amt" data-base="3" data-unit=" tbsp">3 tbsp</span>
+          <span class="lang en">white vinegar or lemon juice</span>
+          <span class="lang de" hidden>Weißweinessig oder Zitronensaft</span>
+        </li>
+        <li><span class="amt" data-base="0.5" data-unit=" tsp">0.5 tsp</span>
+          <span class="lang en">fine salt</span>
+          <span class="lang de" hidden>feines Salz</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Reheat the whey</span>
+            <span class="lang de" hidden>Molke erneut erhitzen</span>
+          </span>
+          <span class="lang en">Pour all the reserved whey back into the pot. Add the splash of whole milk and the salt. Heat over medium-high, stirring occasionally, until the temperature reaches 93 °C (200 °F). Small foamy curds will start forming at the surface.</span>
+          <span class="lang de" hidden>Die gesamte aufgehobene Molke zurück in den Topf gießen. Vollmilch und Salz zugeben. Bei mittlerer bis hoher Hitze unter gelegentlichem Rühren auf 93 °C erhitzen. Kleine, schaumige Flocken bilden sich an der Oberfläche.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Add the acid</span>
+            <span class="lang de" hidden>Säure zugeben</span>
+          </span>
+          <span class="lang en">Remove from heat. Add the vinegar or lemon juice and stir very gently — just 2 or 3 slow strokes. You'll see delicate white curds forming and rising. Let it sit completely undisturbed for 10–15 minutes.</span>
+          <span class="lang de" hidden>Vom Herd nehmen. Essig oder Zitronensaft zugeben und ganz sanft umrühren — nur 2 bis 3 langsame Bewegungen. Zarte weiße Flocken bilden sich und steigen auf. 10–15 Minuten völlig ungestört ruhen lassen.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Strain</span>
+            <span class="lang de" hidden>Abseihen</span>
+          </span>
+          <span class="lang en">Line a fine-mesh sieve with cheesecloth and set it over a bowl. Gently ladle the curds into the sieve — don't pour, as the curds are fragile. Drain for 5 minutes for creamy ricotta, up to 30 minutes for a firmer texture.</span>
+          <span class="lang de" hidden>Ein feines Sieb mit Käsetuch auslegen und über eine Schüssel setzen. Die Flocken vorsichtig mit einer Kelle in das Sieb geben — nicht gießen, da sie sehr zart sind. 5 Minuten abtropfen lassen für cremige Ricotta, bis zu 30 Minuten für eine festere Konsistenz.</span>
+        </p>
+      </div>
+      <div class="step">
+        <p>
+          <span class="step-title">
+            <span class="lang en">Serve or store</span>
+            <span class="lang de" hidden>Servieren oder aufbewahren</span>
+          </span>
+          <span class="lang en">Transfer to a container. Use right away or refrigerate for up to 5 days. This ricotta will be lighter and more delicate than store-bought — that's the real thing.</span>
+          <span class="lang de" hidden>In einen Behälter umfüllen. Sofort verwenden oder bis zu 5 Tage im Kühlschrank aufbewahren. Diese Ricotta ist leichter und zarter als gekaufte — so schmeckt das Original.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="lang en"><strong>Tip:</strong> The yield from whey alone is modest — roughly a cup of ricotta from a full batch. Adding the splash of whole milk helps considerably. Don't be tempted to squeeze the cheesecloth; let gravity do the work.</span>
+      <span class="lang de" hidden><strong>Tipp:</strong> Die Ausbeute allein aus der Molke ist bescheiden — ungefähr eine Tasse Ricotta aus einer ganzen Charge. Der Schuss Vollmilch hilft erheblich. Nicht versuchen, das Käsetuch auszudrücken — die Schwerkraft erledigt die Arbeit.</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span class="lang en">One pot · one gallon of milk · two cheeses · zero waste</span>
+  <span class="lang de" hidden>Ein Topf · knapp vier Liter Milch · zwei Käsesorten · null Verschwendung</span>
+</div>
+
+<script>
+  let currentLang = 'en';
+  let baseServings = 4;
+  let servings = 4;
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.trim() === (lang === 'en' ? 'English' : 'Deutsch'));
+    });
+    document.querySelectorAll('.lang.en').forEach(el => el.hidden = lang !== 'en');
+    document.querySelectorAll('.lang.de').forEach(el => el.hidden = lang !== 'de');
+    document.documentElement.lang = lang;
+  }
+
+  function adjustServings(delta) {
+    servings = Math.max(1, servings + delta);
+    document.getElementById('servingsNum').textContent = servings;
+    updateAmounts();
+  }
+
+  function updateAmounts() {
+    const ratio = servings / baseServings;
+    document.querySelectorAll('.amt[data-base]').forEach(el => {
+      const base = parseFloat(el.dataset.base);
+      const unit = el.dataset.unit;
+      let val = base * ratio;
+      // nice rounding
+      if (val >= 10) val = Math.round(val);
+      else if (val >= 1) val = Math.round(val * 4) / 4;
+      else val = Math.round(val * 100) / 100;
+      // format
+      let display = val % 1 === 0 ? val.toString() : val.toFixed(val < 1 ? 2 : 1).replace(/\.?0+$/, '');
+      el.textContent = display + unit;
+    });
+  }
+</script>
+</body>
+</html>
